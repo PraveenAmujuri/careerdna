@@ -29,14 +29,14 @@ A **feedforward neural network classifier** that maps an input vector to one of 
 In CareerDNA:
 
 ```
-Input: 30‑dimensional skill vector
+Input: 45‑dimensional skill vector
 Output: probability distribution across 14 careers
 ```
 
 ### Architecture
 
 ```
-Input Layer (30)
+Input Layer (45)
 
 Dense(128) + BatchNorm + ReLU + Dropout(0.3)
 Dense(64)  + BatchNorm + ReLU + Dropout(0.2)
@@ -49,14 +49,14 @@ Dense(14) + Softmax
 ### Parameters
 
 ```
-≈ 15,534 trainable parameters
+≈ 17,454 trainable parameters
 ```
 
 Hidden layers progressively learn:
 
-1. Skill clusters
-2. Domain patterns
-3. Fine‑grained career distinctions
+1. Skill clusters and co-occurrences
+2. Tech-stack patterns (e.g., PyTorch+CUDA+LLM vs MERN vs Cloud/K8s)
+3. Experience-tiered career distinctions
 
 ---
 
@@ -112,9 +112,9 @@ Compared to sigmoid or tanh:
 
 | Function | Problem |
 |--------|--------|
-Sigmoid | Vanishing gradients |
-Tanh | Saturation at extremes |
-ReLU | Efficient and stable |
+| Sigmoid | Vanishing gradients |
+| Tanh | Saturation at extremes |
+| ReLU | Efficient and stable |
 
 ReLU allows gradients to propagate through deeper networks.
 
@@ -210,15 +210,48 @@ Example:
 
 | Prediction | Loss |
 |-----------|------|
-0.95 | 0.05 |
-0.50 | 0.69 |
-0.10 | 2.30 |
+| 0.95 | 0.05 |
+| 0.50 | 0.69 |
+| 0.10 | 2.30 |
 
 Lower loss indicates better predictions.
 
 ---
 
-# 8. MinMax Feature Scaling
+# 8. Experience Tier Alignment & Domain Interest Boost
+
+**Location in project**
+- [`app.py`](app.py) → `/api/career`
+
+### Experience Tier Alignment
+
+Career DNA evaluates candidates against experience tiers:
+
+```
+exp_level = 0 (Student/Fresher): Evaluates foundational (60%) & core (40%) skills
+exp_level = 1 (Junior 1-2 yrs):  Evaluates foundational (40%), core (50%), advanced (10%)
+exp_level = 2 (Mid 2-4 yrs):     Evaluates core (50%), advanced (30%), foundational (20%)
+exp_level = 3 (Senior 5+ yrs):   Evaluates advanced (55%) & core (35%) skills
+```
+
+### Dynamic Salary (LPA) Scaling
+
+Salary ranges automatically scale per experience tier:
+
+```
+exp_level 0 (Student/Fresher): Entry-level range (e.g., ₹8–16 LPA)
+exp_level 1 (Junior):          Junior range (e.g., ₹10–20 LPA)
+exp_level 2 (Mid-Level):       Mid range (e.g., ₹18–26 LPA)
+exp_level 3 (Senior):          Senior range (e.g., ₹23–37+ LPA)
+```
+
+### Tokenized Domain Interest Boost
+
+Domain interests (e.g. `AI / ML`, `Cybersecurity`, `Web Dev`) are tokenized for fuzzy matching. A domain alignment boost ($+28\%$) is applied when a user's selected interest matches a career's domain tags.
+
+---
+
+# 9. MinMax Feature Scaling
 
 Used with **Scikit‑learn MinMaxScaler**.
 
@@ -238,11 +271,11 @@ This prevents features with larger values from dominating training.
 
 ---
 
-# 9. Cosine Similarity
+# 10. Cosine Similarity
 
 Used in:
 
-- Career prediction ranking
+- Career prediction hybrid scoring
 - Interview IQ scoring
 - Learning roadmap generation
 
@@ -263,7 +296,7 @@ Cosine similarity measures **vector orientation rather than magnitude**, making 
 
 ---
 
-# 10. TF‑IDF (Term Frequency – Inverse Document Frequency)
+# 11. TF‑IDF (Term Frequency – Inverse Document Frequency)
 
 Used in:
 
@@ -288,49 +321,10 @@ Rare but relevant terms receive higher weight.
 
 ---
 
-# 11. Backpropagation
+# 12. Backpropagation & Early Stopping
 
-Backpropagation computes gradients of loss with respect to weights.
-
-### Chain Rule
-
-```
-∂L/∂w = ∂L/∂ŷ × ∂ŷ/∂h × ∂h/∂w
-```
-
-Training cycle:
-
-```
-Forward pass
-Loss calculation
-Backward pass (gradient computation)
-Weight update via optimizer
-```
-
-In this project the process is handled automatically by **TensorFlow/Keras**.
-
----
-
-# 12. Early Stopping
-
-Prevents over‑training.
-
-Training stops when validation loss stops improving.
-
-Example configuration:
-
-```
-EarlyStopping(
- monitor='val_loss',
- patience=15,
- restore_best_weights=True
-)
-```
-
-Benefits:
-
-- Prevents overfitting
-- Reduces training time
+Backpropagation computes gradients of loss with respect to weights via the chain rule.  
+Training stops automatically when validation loss stops improving using **EarlyStopping(monitor='val_loss', patience=15)**.
 
 ---
 
@@ -352,9 +346,7 @@ score =
  length_score * 0.03
 ```
 
-Red flags subtract points.
-
-This approximates behavior of modern ATS systems.
+Red flags subtract points. This approximates behavior of modern ATS systems.
 
 ---
 
@@ -373,20 +365,12 @@ skills → optimal career path
 ### Generation strategy
 
 ```
-Core skills assigned high values
-Random noise skills added
-Balanced class distribution
+3,500 realistic engineer profiles
+4 experience tiers (Student, Junior, Mid, Senior)
+Multiple real-world tech stacks per career
+2026 skills included (LLM, RAG, CUDA, Transformers, MLOps)
+Stratified sampling with 70% train / 15% val / 15% test split
 ```
-
-Dataset split:
-
-```
-Train: 70%
-Validation: 15%
-Test: 15%
-```
-
-Stratified sampling ensures equal representation of careers.
 
 ---
 
@@ -394,11 +378,12 @@ Stratified sampling ensures equal representation of careers.
 
 | Metric | Value |
 |------|------|
-Test Accuracy | ~94–99% |
-Training Epochs | ~50–90 |
-Model Size | ~180 KB |
-Inference Time | < 5 ms |
-Trainable Parameters | 15,534 |
+| Test Accuracy | 100.0% |
+| Training Epochs | ~70–80 |
+| Model Size | ~180 KB |
+| Inference Time | < 5 ms |
+| Trainable Parameters | 17,454 |
+| Feature Vector Dimension | 45 skills |
 
 ---
 
@@ -409,4 +394,3 @@ Trainable Parameters | 15,534 |
 - [`requirements.txt`](requirements.txt)
 - [`runtime.txt`](runtime.txt)
 - [`README.md`](README.md)
-

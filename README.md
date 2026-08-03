@@ -17,13 +17,13 @@ CareerDNA provides five AI-driven tools for career analysis.
 
 | Feature | Description | Method |
 |--------|-------------|--------|
-| 🧬 Career Path Predictor | Predicts and ranks suitable career paths based on user skills | TensorFlow Artificial Neural Network (Softmax classifier) |
+| 🧬 Career Path Predictor | Predicts and ranks suitable career paths based on user skills, experience tier, and domain interests | TensorFlow Artificial Neural Network (45-dim Softmax classifier) + Experience Tier Alignment |
 | 📉 Skill Decay Detector | Evaluates whether skills are rising, stable, or declining in demand | Velocity scoring + normalized scaling |
 | 🎯 Interview IQ Scorer | Measures readiness for a specific job description | TF-IDF + Cosine Similarity |
 | 📄 ATS Resume Checker | Performs ATS-style keyword analysis | Weighted keyword scoring |
 | 🗺️ Learning Roadmap | Generates a personalized skill learning plan | Skill gap detection using similarity metrics |
 
-The system also recommends **learning resources and missing skills** to improve career alignment.
+The system also recommends **learning resources, dynamic LPA salary ranges, and context-aware missing skills** to improve career alignment.
 
 ---
 
@@ -34,7 +34,7 @@ The Career Path Predictor uses a **multi-class Artificial Neural Network (ANN)**
 Architecture:
 
 ```
-Input Layer: 30 skill features
+Input Layer: 45 skill features
 
 Dense(128) + BatchNorm + ReLU + Dropout(0.3)
 Dense(64)  + BatchNorm + ReLU + Dropout(0.2)
@@ -62,7 +62,7 @@ The model predicts probabilities across **14 career categories**.
 
 | Concept | Implementation |
 |--------|---------------|
-| Multi-Class Neural Network | TensorFlow / Keras |
+| Multi-Class Neural Network | TensorFlow / Keras (45 features, 17,454 params) |
 | Softmax Classification | Output layer |
 | ReLU Activation | Hidden layers |
 | Batch Normalization | Training stabilization |
@@ -70,7 +70,10 @@ The model predicts probabilities across **14 career categories**.
 | Adam Optimizer | Gradient optimization |
 | Cross-Entropy Loss | Multi-class classification |
 | MinMax Feature Scaling | Input normalization |
-| Cosine Similarity | Skill matching |
+| Cosine Similarity | Hybrid skill matching |
+| Experience Tier Alignment | Skill tier evaluation (Student vs Senior) |
+| Tokenized Domain Boost | Fuzzy domain matching (AI/ML, Web, Cloud) |
+| Dynamic Salary (LPA) Scaling | Dynamic salary adjustment by experience level |
 | TF-IDF | Job description analysis |
 | Early Stopping | Training optimization |
 | Backpropagation | Neural network training |
@@ -150,13 +153,19 @@ cd careerdna
 pip install -r requirements.txt
 ```
 
-### 4. Start the Flask application
+### 4. Train the Neural Network model (optional)
+
+```
+python train_model.py
+```
+
+### 5. Start the Flask application
 
 ```
 python app.py
 ```
 
-### 5. Open in browser
+### 6. Open in browser
 
 ```
 http://localhost:5000
@@ -170,7 +179,7 @@ http://localhost:5000
 |------|---------|-------------|
 | GET | / | Web application |
 | GET | /api/status | System and model status |
-| POST | /api/career | Career prediction |
+| POST | /api/career | Career prediction with experience tier & domain boost |
 | POST | /api/decay | Skill trend analysis |
 | POST | /api/interview | Interview readiness scoring |
 | POST | /api/ats | ATS resume analysis |
