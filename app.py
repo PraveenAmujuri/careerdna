@@ -89,20 +89,20 @@ def tokenize(text: str) -> set:
 # ══════════════════════════════════════════════════════════════
 
 CAREER_DB = {
-    "AI/ML Engineer":       {"must":["python","machine learning","deep learning","tensorflow","pytorch","numpy","pandas"],"good":["nlp","computer vision","mlops","docker","fastapi","huggingface","cuda"],"salary":"₹8–28 LPA","growth":"Very High","icon":"🤖","domains":["ai","ml","research"]},
-    "Data Scientist":       {"must":["python","statistics","sql","pandas","scikit-learn","data analysis"],"good":["r","tableau","power bi","machine learning","spark","a/b testing","feature engineering"],"salary":"₹7–24 LPA","growth":"High","icon":"📊","domains":["data","analysis"]},
-    "Full Stack Developer": {"must":["javascript","html","css","react","node","sql","git"],"good":["typescript","mongodb","docker","aws","next.js","graphql","tailwind"],"salary":"₹6–22 LPA","growth":"High","icon":"🌐","domains":["web","frontend","backend"]},
-    "Backend Engineer":     {"must":["python","java","sql","api","git","linux"],"good":["docker","kubernetes","redis","microservices","aws","postgresql","kafka"],"salary":"₹6–20 LPA","growth":"Steady","icon":"⚙️","domains":["backend","systems"]},
-    "DevOps Engineer":      {"must":["linux","docker","kubernetes","ci/cd","git","aws","bash"],"good":["terraform","ansible","prometheus","jenkins","helm","azure","python"],"salary":"₹8–26 LPA","growth":"Very High","icon":"🔧","domains":["cloud","devops"]},
-    "Cloud Architect":      {"must":["aws","cloud","linux","networking","terraform"],"good":["azure","gcp","kubernetes","docker","python","cost optimisation"],"salary":"₹12–35 LPA","growth":"Very High","icon":"☁️","domains":["cloud","architecture"]},
-    "Cybersecurity Analyst":{"must":["networking","linux","security","python"],"good":["penetration testing","kali","wireshark","cryptography","siem","owasp"],"salary":"₹6–22 LPA","growth":"High","icon":"🔒","domains":["security"]},
-    "Frontend Developer":   {"must":["javascript","html","css","react","git"],"good":["typescript","vue","tailwind","figma","next.js","accessibility"],"salary":"₹5–18 LPA","growth":"Steady","icon":"🎨","domains":["web","frontend","design"]},
-    "MLOps Engineer":       {"must":["python","docker","kubernetes","mlops","machine learning","linux"],"good":["mlflow","airflow","spark","terraform","aws","fastapi","dvc"],"salary":"₹10–30 LPA","growth":"Hottest","icon":"🛠️","domains":["ml","devops","cloud"]},
-    "Data Engineer":        {"must":["python","sql","spark","etl","airflow"],"good":["kafka","aws","dbt","snowflake","bigquery","scala","docker"],"salary":"₹7–24 LPA","growth":"Very High","icon":"🗄️","domains":["data","engineering"]},
-    "NLP Engineer":         {"must":["python","nlp","deep learning","pytorch","transformers"],"good":["bert","gpt","huggingface","spacy","nltk","text classification"],"salary":"₹10–32 LPA","growth":"Hottest","icon":"💬","domains":["nlp","ai","research"]},
-    "Mobile Developer":     {"must":["kotlin","swift","react native","java","git"],"good":["flutter","dart","firebase","ui/ux","rest api","android","ios"],"salary":"₹5–18 LPA","growth":"Steady","icon":"📱","domains":["mobile"]},
-    "Research Scientist":   {"must":["python","deep learning","mathematics","statistics","pytorch"],"good":["nlp","computer vision","paper writing","cuda","huggingface","c++"],"salary":"₹10–40 LPA","growth":"High","icon":"🔬","domains":["research","ai","ml"]},
-    "Product Manager":      {"must":["product","agile","scrum","stakeholder","user research"],"good":["sql","analytics","figma","jira","a/b testing","roadmap","gtm"],"salary":"₹8–30 LPA","growth":"High","icon":"📋","domains":["product","business"]},
+    "AI/ML Engineer":       {"foundational":["python","mathematics","statistics","data analysis","git","sql"],"must":["python","machine learning","deep learning","tensorflow","pytorch","numpy","pandas"],"good":["nlp","computer vision","mlops","docker","fastapi","huggingface","cuda"],"advanced":["cuda","transformers","llm","rag","mlops","microservices"],"salary":"₹8–28 LPA","growth":"Very High","icon":"🤖","domains":["ai","ml","research"]},
+    "Data Scientist":       {"foundational":["python","statistics","mathematics","sql","data analysis","git"],"must":["python","statistics","sql","pandas","scikit-learn","data analysis"],"good":["r","tableau","power bi","machine learning","spark","a/b testing","feature engineering"],"advanced":["spark","deep learning","nlp","kafka","aws"],"salary":"₹7–24 LPA","growth":"High","icon":"📊","domains":["data","analysis"]},
+    "Full Stack Developer": {"foundational":["html","css","javascript","git","sql","rest api"],"must":["javascript","html","css","react","node","sql","git"],"good":["typescript","mongodb","docker","aws","next.js","graphql","tailwind"],"advanced":["next.js","docker","aws","microservices","kubernetes"],"salary":"₹6–22 LPA","growth":"High","icon":"🌐","domains":["web","frontend","backend"]},
+    "Backend Engineer":     {"foundational":["python","java","sql","git","linux","rest api"],"must":["python","java","sql","api","git","linux"],"good":["docker","kubernetes","redis","microservices","aws","postgresql","kafka"],"advanced":["microservices","kubernetes","kafka","golang","aws","terraform"],"salary":"₹6–20 LPA","growth":"Steady","icon":"⚙️","domains":["backend","systems"]},
+    "DevOps Engineer":      {"foundational":["linux","bash","git","networking","python"],"must":["linux","docker","kubernetes","ci/cd","git","aws","bash"],"good":["terraform","ansible","prometheus","jenkins","helm","azure","python"],"advanced":["terraform","ansible","microservices","golang"],"salary":"₹8–26 LPA","growth":"Very High","icon":"🔧","domains":["cloud","devops"]},
+    "Cloud Architect":      {"foundational":["cloud","linux","networking","git","python","bash"],"must":["aws","cloud","linux","networking","terraform"],"good":["azure","gcp","kubernetes","docker","python","cost optimisation"],"advanced":["terraform","kubernetes","architecture","microservices"],"salary":"₹12–35 LPA","growth":"Very High","icon":"☁️","domains":["cloud","architecture"]},
+    "Cybersecurity Analyst":{"foundational":["networking","linux","bash","security","python","sql"],"must":["networking","linux","security","python"],"good":["penetration testing","kali","wireshark","cryptography","siem","owasp"],"advanced":["penetration testing","kali","metasploit","zero trust"],"salary":"₹6–22 LPA","growth":"High","icon":"🔒","domains":["security"]},
+    "Frontend Developer":   {"foundational":["javascript","html","css","git","rest api"],"must":["javascript","html","css","react","git"],"good":["typescript","vue","tailwind","figma","next.js","accessibility"],"advanced":["next.js","node","figma","micro-frontends"],"salary":"₹5–18 LPA","growth":"Steady","icon":"🎨","domains":["web","frontend","design"]},
+    "MLOps Engineer":       {"foundational":["python","linux","bash","git","machine learning"],"must":["python","docker","kubernetes","mlops","machine learning","linux"],"good":["mlflow","airflow","spark","terraform","aws","fastapi","dvc"],"advanced":["terraform","ray","cuda","transformers","microservices"],"salary":"₹10–30 LPA","growth":"Hottest","icon":"🛠️","domains":["ml","devops","cloud"]},
+    "Data Engineer":        {"foundational":["python","sql","git","linux","bash"],"must":["python","sql","spark","etl","airflow"],"good":["kafka","aws","dbt","snowflake","bigquery","scala","docker"],"advanced":["kafka","hadoop","snowflake","bigquery"],"salary":"₹7–24 LPA","growth":"Very High","icon":"🗄️","domains":["data","engineering"]},
+    "NLP Engineer":         {"foundational":["python","machine learning","statistics","git"],"must":["python","nlp","deep learning","pytorch","transformers"],"good":["bert","gpt","huggingface","spacy","nltk","text classification"],"advanced":["llm","rag","vector dbs","cuda","fastapi"],"salary":"₹10–32 LPA","growth":"Hottest","icon":"💬","domains":["nlp","ai","research"]},
+    "Mobile Developer":     {"foundational":["git","java","kotlin","swift","rest api"],"must":["kotlin","swift","react native","java","git"],"good":["flutter","dart","firebase","ui/ux","rest api","android","ios"],"advanced":["mobile architecture","ci/cd mobile","sqlite"],"salary":"₹5–18 LPA","growth":"Steady","icon":"📱","domains":["mobile"]},
+    "Research Scientist":   {"foundational":["python","mathematics","statistics","linear algebra","git"],"must":["python","deep learning","mathematics","statistics","pytorch"],"good":["nlp","computer vision","paper writing","cuda","huggingface","c++"],"advanced":["cuda","transformers","llm","c++"],"salary":"₹10–40 LPA","growth":"High","icon":"🔬","domains":["research","ai","ml"]},
+    "Product Manager":      {"foundational":["agile","git","data analysis","rest api"],"must":["product","agile","scrum","stakeholder","user research"],"good":["sql","analytics","figma","jira","a/b testing","roadmap","gtm"],"advanced":["strategy","metrics","product analytics"],"salary":"₹8–30 LPA","growth":"High","icon":"📋","domains":["product","business"]},
 }
 
 # ── Skill market data (2025 job market signals) ───────────────
@@ -209,6 +209,36 @@ def get_resources(skills: list, role: str = None) -> dict:
     return {"youtube": videos[:8], "courses": courses}
 
 
+def format_exp_salary(salary_str: str, exp_level: int) -> str:
+    """
+    Parses '₹8–28 LPA' and dynamically adjusts salary range for exp_level:
+    0 = Student/Fresher, 1 = Junior, 2 = Mid-Level, 3 = Senior
+    """
+    match = re.search(r'₹(\d+)–(\d+)\s*LPA', salary_str)
+    if not match:
+        return salary_str
+
+    s_min = int(match.group(1))
+    s_max = int(match.group(2))
+    span  = max(s_max - s_min, 1)
+
+    if exp_level == 0:     # Student / Fresher
+        low  = max(3, int(round(s_min * 0.75)))
+        high = int(round(s_min + span * 0.25))
+        return f"₹{low}–{high} LPA"
+    elif exp_level == 1:   # Junior (1-2 yrs)
+        low  = int(round(s_min))
+        high = int(round(s_min + span * 0.45))
+        return f"₹{low}–{high} LPA"
+    elif exp_level == 2:   # Mid-Level (2-4 yrs)
+        low  = int(round(s_min + span * 0.35))
+        high = int(round(s_min + span * 0.75))
+        return f"₹{low}–{high} LPA"
+    else:                 # Senior (5+ yrs)
+        low  = int(round(s_min + span * 0.60))
+        high = int(round(s_max * 1.15))
+        return f"₹{low}–{high}+ LPA"
+
 # ══════════════════════════════════════════════════════════════
 # ROUTE 1: CAREER PATH PREDICTION
 # ══════════════════════════════════════════════════════════════
@@ -221,14 +251,32 @@ def career():
     skills     = [s.lower().strip() for s in data.get('skills', []) if s.strip()]
     exp_level  = int(data.get('exp_level', 0))
     work_style = data.get('work_style', 'builder')
-    interests  = [i.lower() for i in data.get('interests', [])]
+    raw_interests = data.get('interests', [])
 
     if not skills:
         return jsonify({"error": "Please add at least one skill."}), 400
 
-    # Build skill feature vector (30 skills from training)
+    # Tokenize user domain interests for robust fuzzy matching
+    user_interest_tokens = set()
+    for item in raw_interests:
+        tokens = re.findall(r'[a-z0-9]+', str(item).lower())
+        user_interest_tokens.update(tokens)
+        if 'cybersecurity' in tokens or 'security' in tokens:
+            user_interest_tokens.update(['security', 'cybersecurity'])
+        if 'web' in tokens:
+            user_interest_tokens.update(['web', 'frontend', 'backend'])
+        if 'ai' in tokens or 'ml' in tokens:
+            user_interest_tokens.update(['ai', 'ml', 'research', 'nlp'])
+        if 'data' in tokens:
+            user_interest_tokens.update(['data', 'analysis', 'engineering'])
+        if 'cloud' in tokens:
+            user_interest_tokens.update(['cloud', 'devops', 'architecture'])
+        if 'mobile' in tokens:
+            user_interest_tokens.update(['mobile'])
+
+    # Build skill feature vector (matches training dimension)
     skill_index = META.get('skill_index', {})
-    n_features  = META.get('n_features', 30)
+    n_features  = META.get('n_features', 45)
     x = np.zeros(n_features, dtype=np.float32)
     for skill in skills:
         if skill in skill_index:
@@ -244,7 +292,35 @@ def career():
 
     career_names = META.get('career_names', list(CAREER_DB.keys()))
 
-    # Build result — combine ANN probability with cosine similarity signal
+    # Experience alignment helper
+    def get_exp_alignment(c_info, user_skills, lvl):
+        foundational = c_info.get("foundational", c_info.get("must", []))
+        must         = c_info.get("must", [])
+        advanced     = c_info.get("advanced", c_info.get("good", []))
+
+        found_hits = sum(1 for k in foundational if any(k in s or s in k for s in user_skills))
+        must_hits  = sum(1 for k in must if any(k in s or s in k for s in user_skills))
+        adv_hits   = sum(1 for k in advanced if any(k in s or s in k for s in user_skills))
+
+        found_r = found_hits / max(len(foundational), 1)
+        must_r  = must_hits  / max(len(must), 1)
+        adv_r   = adv_hits   / max(len(advanced), 1)
+
+        if lvl == 0:  # Student / Fresher
+            base_s = 0.60 * found_r + 0.40 * must_r
+            if adv_hits > 0: base_s += 0.15 * adv_r
+            return relu(base_s)
+        elif lvl == 1: # Junior
+            return relu(0.40 * found_r + 0.50 * must_r + 0.10 * adv_r)
+        elif lvl == 2: # Mid
+            return relu(0.20 * found_r + 0.50 * must_r + 0.30 * adv_r)
+        else: # Senior
+            base_s = 0.55 * adv_r + 0.35 * must_r + 0.10 * found_r
+            if found_r > 0 and must_r == 0 and adv_r == 0:
+                base_s *= 0.40  # Senior lacking post-foundational skills
+            return relu(base_s)
+
+    # Build result — combine ANN probability with cosine similarity signal and experience tier alignment
     results = []
     for i, name in enumerate(career_names):
         if name not in CAREER_DB:
@@ -252,16 +328,13 @@ def career():
         career_info  = CAREER_DB[name]
         ann_prob     = float(raw_probs[i]) if i < len(raw_probs) else 0.0
         cos_sim      = cosine_similarity(skills, career_info['must'] + career_info['good'])
+        exp_align    = get_exp_alignment(career_info, skills, exp_level)
 
-        # Hybrid score: ANN (primary) + cosine (secondary signal)
-        hybrid = relu(ann_prob * 0.65 + cos_sim * 0.35)
-
-        # Domain interest boost
+        # Domain interest boost calculation
         domain_boost = 0.0
-        for interest in interests:
-            if any(interest in d for d in career_info.get('domains', [])):
-                domain_boost = 0.12
-                break
+        career_domains = set(d.lower() for d in career_info.get('domains', []))
+        if user_interest_tokens & career_domains:
+            domain_boost = 0.28  # Significant boost when domain interest matches!
 
         # Work style boost
         style_map = {
@@ -272,31 +345,48 @@ def career():
         }
         style_boost = 0.08 if any(s in name for s in style_map.get(work_style, [])) else 0.0
 
-        final_score = relu(hybrid + domain_boost + style_boost)
+        # Hybrid score: ANN (primary) + Cosine + Experience Alignment + Domain Boost
+        hybrid = relu(ann_prob * 0.40 + cos_sim * 0.20 + exp_align * 0.20 + domain_boost + style_boost)
 
-        have    = [k for k in career_info['must'] if k in skills]
-        missing = [k for k in career_info['must'] if k not in skills]
+        have = [k for k in career_info['must'] if k in skills or any(k in s for s in skills)]
+
+        # Context-aware missing skills prioritization
+        if exp_level == 0:
+            priority_missing = career_info.get("foundational", []) + career_info['must']
+        elif exp_level >= 3:
+            priority_missing = career_info.get("advanced", []) + career_info['must']
+        else:
+            priority_missing = career_info['must'] + career_info.get("good", [])
+
+        missing = []
+        for k in priority_missing:
+            if k not in skills and not any(k in s for s in skills) and k not in missing:
+                missing.append(k)
+
+        # Dynamic match percentage calculation
+        match_base = hybrid
+        if domain_boost > 0 and len(have) > 0:
+            match_base = max(match_base, 0.40 + 0.15 * len(have))
+
+        match_pct = int(min(97, max(30, round(match_base * 90 + 15))))
 
         results.append({
             "name":       name,
-            "score":      final_score,
+            "score":      hybrid,
+            "match_pct":  match_pct,
             "ann_prob":   round(ann_prob * 100, 1),
             "cos_sim":    round(cos_sim * 100, 1),
             "icon":       career_info['icon'],
-            "salary":     career_info['salary'],
+            "salary":     format_exp_salary(career_info['salary'], exp_level),
             "growth":     career_info['growth'],
             "have":       have,
             "missing":    missing[:5],
         })
 
-    results.sort(key=lambda r: r['score'], reverse=True)
+    results.sort(key=lambda r: (r['match_pct'], r['score']), reverse=True)
     top5 = results[:5]
 
-    # Apply softmax to scores → final match percentages
-    raw_scores = [r['score'] for r in top5]
-    probs      = softmax(raw_scores)
-    for i, r in enumerate(top5):
-        r['match_pct'] = min(97, max(38, round(probs[i] * 260 + 38 - i * 7)))
+    for r in top5:
         del r['score']
 
     top_role  = top5[0]['name'] if top5 else None
