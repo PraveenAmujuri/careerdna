@@ -7,7 +7,7 @@ The platform integrates multiple career intelligence tools into a single system 
 ## 🌐 Live Applications Demo
 
 - Render Deployment: https://careerdna.onrender.com  
-- Custom Domain: https://career.praveenai.tech  
+- Custom Domain: https://career.praveenx.dev 
 
 ---
 
